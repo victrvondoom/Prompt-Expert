@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Expand a short idea into a structured prompt you can edit and copy.">
+  <title>Prompt Expert</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">PROMPT WORKBENCH</p>
+      <h1>Prompt Expert</h1>
+      <p class="lede">Start with one to three sentences. Leave with a clear brief you can paste into your favorite AI tool.</p>
+    </header>
+    <div class="workspace">
+      <form id="brief-form" class="card">
+        <h2>1. Describe your idea</h2>
+        <label for="brief">Your brief</label>
+        <textarea id="brief" rows="6" maxlength="1200" required placeholder="Build a habit tracker for college students. It should work offline."></textarea>
+        <button id="example" type="button" class="secondary">Try an example</button>
+        <div class="options">
+          <div><label for="type">Prompt type</label><select id="type"><option value="auto">Detect automatically</option></select></div>
+          <div><label for="detail">Detail</label><select id="detail"><option value="compact">Compact</option><option value="detailed" selected>Detailed</option><option value="thorough">Thorough</option></select></div>
+        </div>
+        <details><summary>Audience and constraints</summary>
+          <label for="audience">Audience (optional)</label><input id="audience" maxlength="120" placeholder="First-year students">
+          <label for="constraints">Constraints (optional)</label><input id="constraints" maxlength="300" placeholder="No account or paid API">
+        </details>
+        <button type="submit" class="primary">Expand prompt</button>
+      </form>
+      <section class="card" aria-labelledby="output-title">
+        <h2 id="output-title">2. Review and copy</h2>
+        <p id="result-type" class="hint">Your prompt will appear here. You can edit it before copying.</p>
+        <label for="output">Expanded prompt</label>
+        <textarea id="output" rows="17" placeholder="No prompt generated yet."></textarea>
+        <div class="actions"><button id="copy" class="primary" type="button" disabled>Copy prompt</button><button id="clear" class="secondary" type="button">Clear output</button></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer>Runs in your browser. No account, API key, or prompt upload.</footer>
+  </main>
+</body>
+</html>
